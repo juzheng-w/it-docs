@@ -147,6 +147,17 @@ public class DocRepositoryImpl implements DocRepository {
     }
 
     @Override
+    public Doc findActiveBySourceId(String sourceId) {
+        if (StrUtil.isBlank(sourceId)) {
+            return null;
+        }
+        QueryWrapper<Doc> qw = new QueryWrapper<Doc>();
+        qw.eq("source_id", sourceId.trim()).ne("status", Constants.STATUS_DELETED)
+                .orderByDesc("id").last("LIMIT 1");
+        return mapper.selectOne(qw);
+    }
+
+    @Override
     public Doc findActiveByTitleAndSpace(String title, Long spaceId) {
         if (StrUtil.isBlank(title) || spaceId == null) {
             return null;

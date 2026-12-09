@@ -53,6 +53,11 @@ public interface DocRepository {
     Doc findActiveByTitleAndSpace(String title, Long spaceId);
 
     /**
+     * 按来源编号查未删除文档（页面同步去重）。同一编号有多条时取最新的一条。
+     */
+    Doc findActiveBySourceId(String sourceId);
+
+    /**
      * 新增文档，回填自增主键（版本快照依赖该 id）。
      */
     void insert(Doc doc);

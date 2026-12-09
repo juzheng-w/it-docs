@@ -236,6 +236,10 @@ public class DocServiceImpl implements DocService {
         before.setSystem(input.getSystem());
         before.setCategory(input.getCategory());
         before.setOwner(input.getOwner());
+        // 同步任务带上新指纹；普通编辑不传，原指纹留着，下次同步才能认出「本地改过」
+        if (input.getSyncHash() != null) {
+            before.setSyncHash(input.getSyncHash());
+        }
         before.setUpdatedBy(operator);
         before.setUpdatedAt(new Date());
         docRepository.update(before);
@@ -536,6 +540,8 @@ public class DocServiceImpl implements DocService {
         c.setContentJson(d.getContentJson());
         c.setTags(d.getTags());
         c.setStatus(d.getStatus());
+        c.setSourceId(d.getSourceId());
+        c.setSyncHash(d.getSyncHash());
         c.setUpdatedBy(d.getUpdatedBy());
         return c;
     }

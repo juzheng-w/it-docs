@@ -81,6 +81,11 @@ public class Doc {
      */
     private String sourceId;
     /**
+     * 上次从页面同步写入的内容指纹。为空表示还没被同步对齐过。
+     * 库里的内容和这个指纹不一致，说明有人在系统里改过，下次同步不覆盖。
+     */
+    private String syncHash;
+    /**
      * 创建人用户名
      */
     private String createdBy;
